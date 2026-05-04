@@ -72,6 +72,7 @@ echo ":d_stp::text = 'q' as d_step_is_q \\gset" >> "$OUT"
 echo "\\if :d_step_is_q" >> "$OUT"
 echo "  \\echo 'Bye!'" >> "$OUT"
 echo "  \\echo" >> "$OUT"
+echo "  \\quit" >> "$OUT"
 for f in ./sql/*.sql
 do
   prefix=$(echo $f | sed -e 's/_.*$//g' -e 's/^.*\///g')
@@ -88,5 +89,5 @@ echo "  \\ir ./$OUT" >> "$OUT"
 echo "\\endif" >> "$OUT"
 
 echo "Done."
-cd ->/dev/null
+cd - >/dev/null
 exit 0
